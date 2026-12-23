@@ -1,0 +1,26 @@
+node_modules/
+build/
+dist/
+coverage/
+.DS_Store
+*.log
+.env*
+!.env.example
+
+# Server-side runtime secrets, encrypted vaults, session logs, and uploaded files
+uploads/.security_master.key
+uploads/.telegram_master.key
+uploads/admin_security_vault.enc.json
+uploads/admin_sessions.json
+uploads/telegram_config.enc.json
+uploads/telegram_outbox.json
+uploads/telegram_notifications.json
+uploads/orders_store.json
+uploads/manual_payment_ledger.json
+uploads/manual_payment_settings.json
+uploads/login_history.json
+uploads/notification_feed.json
+uploads/notification_preferences.json
+uploads/newsletter_subscribers.json
+uploads/payment-proofs/
+uploads/media/

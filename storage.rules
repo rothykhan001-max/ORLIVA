@@ -1,0 +1,188 @@
+rules_version = '2';
+
+// ORLIVA – অরলিভা Firebase Storage Security Rules
+// Production-hardened, deny-by-default media & private customer file rules.
+// Deploy via: firebase deploy --only storage
+
+service firebase.storage {
+  match /b/{bucket}/o {
+
+    // Global default-deny safety net
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+
+    function isSignedIn() {
+      return request.auth != null && request.auth.token.email_verified == true;
+    }
+
+    function isBootstrappedSuperAdmin() {
+      return isSignedIn()
+        && request.auth.uid == 'v1mlTpTd6wWZdKgYtHUOjq85mFq1';
+    }
+
+    function hasActiveAdminDoc() {
+      return isSignedIn()
+        && firestore.exists(/databases/ai-studio-1f969c08-a0e2-4173-8f76-9c7bd31e5d79/documents/admins/$(request.auth.uid))
+        && firestore.get(/databases/ai-studio-1f969c08-a0e2-4173-8f76-9c7bd31e5d79/documents/admins/$(request.auth.uid)).data.active == true
+        && firestore.get(/databases/ai-studio-1f969c08-a0e2-4173-8f76-9c7bd31e5d79/documents/admins/$(request.auth.uid)).data.role in [
+          'super_admin',
+          'inventory_manager',
+          'order_manager',
+          'accountant',
+          'customer_support'
+        ];
+    }
+
+    function isRevokedAdminDoc() {
+      return isSignedIn()
+        && firestore.exists(/databases/ai-studio-1f969c08-a0e2-4173-8f76-9c7bd31e5d79/documents/admins/$(request.auth.uid))
+        && firestore.get(/databases/ai-studio-1f969c08-a0e2-4173-8f76-9c7bd31e5d79/documents/admins/$(request.auth.uid)).data.active != true;
+    }
+
+    function hasTrustedAdminClaim() {
+      return isSignedIn()
+        && !isRevokedAdminDoc()
+        && (
+          request.auth.token.get('admin', false) == true
+          || request.auth.token.get('role', '') in ['super_admin', 'inventory_manager', 'order_manager', 'accountant']
+        );
+    }
+
+    function isAuthorizedAdmin() {
+      return isSignedIn() && !isRevokedAdminDoc() && (
+        isBootstrappedSuperAdmin()
+        || hasActiveAdminDoc()
+        || hasTrustedAdminClaim()
+      );
+    }
+
+    function canManageCatalogMedia() {
+      return isSignedIn() && !isRevokedAdminDoc() && (
+        isBootstrappedSuperAdmin()
+        || (
+          firestore.exists(/databases/ai-studio-1f969c08-a0e2-4173-8f76-9c7bd31e5d79/documents/admins/$(request.auth.uid))
+          && firestore.get(/databases/ai-studio-1f969c08-a0e2-4173-8f76-9c7bd31e5d79/documents/admins/$(request.auth.uid)).data.active == true
+          && firestore.get(/databases/ai-studio-1f969c08-a0e2-4173-8f76-9c7bd31e5d79/documents/admins/$(request.auth.uid)).data.role in ['super_admin', 'inventory_manager']
+        )
+        || request.auth.token.get('admin', false) == true
+        || request.auth.token.get('role', '') in ['super_admin', 'inventory_manager']
+      );
+    }
+
+    function isSafeSegment(seg) {
+      return seg is string && seg.size() >= 1 && seg.size() <= 160 && seg.matches('^[a-zA-Z0-9._\\-]+$');
+    }
+
+    function isValidImageUpload(maxBytes) {
+      return request.resource != null
+        && request.resource.size > 0
+        && request.resource.size <= maxBytes
+        && request.resource.contentType != null
+        && request.resource.contentType.matches('^image/(jpeg|jpg|png|webp)$');
+    }
+
+    function isValidBrandingImageUpload(maxBytes) {
+      return request.resource != null
+        && request.resource.size > 0
+        && request.resource.size <= maxBytes
+        && request.resource.contentType != null
+        && request.resource.contentType.matches('^image/(jpeg|jpg|png|webp|svg\\+xml|x-icon|vnd\\.microsoft\\.icon)$');
+    }
+
+    function isValidVideoUpload(maxBytes) {
+      return request.resource != null
+        && request.resource.size > 0
+        && request.resource.size <= maxBytes
+        && request.resource.contentType != null
+        && request.resource.contentType.matches('^video/(mp4|webm|quicktime)$');
+    }
+
+    // 1. Published Product Images (public read; authorized catalog admins only for write/delete; <= 5 MB)
+    match /products/{productId}/images/{fileName} {
+      allow read: if isSafeSegment(productId) && isSafeSegment(fileName);
+      allow create, update: if canManageCatalogMedia()
+        && isSafeSegment(productId)
+        && isSafeSegment(fileName)
+        && isValidImageUpload(5 * 1024 * 1024);
+      allow delete: if canManageCatalogMedia() && isSafeSegment(productId) && isSafeSegment(fileName);
+    }
+
+    // 2. Published Product Videos (public read; authorized catalog admins only for write/delete; <= 50 MB)
+    match /products/{productId}/videos/{fileName} {
+      allow read: if isSafeSegment(productId) && isSafeSegment(fileName);
+      allow create, update: if canManageCatalogMedia()
+        && isSafeSegment(productId)
+        && isSafeSegment(fileName)
+        && isValidVideoUpload(50 * 1024 * 1024);
+      allow delete: if canManageCatalogMedia() && isSafeSegment(productId) && isSafeSegment(fileName);
+    }
+
+    // 3. Published Storefront Media (hero slides, banners, logos, favicons, category photos, promotional videos)
+    match /media/{folder}/{fileName} {
+      allow read: if folder in ['banners', 'hero', 'categories', 'campaigns', 'videos', 'branding', 'favicon', 'landing']
+        && isSafeSegment(fileName);
+      allow create, update: if canManageCatalogMedia()
+        && folder in ['banners', 'hero', 'categories', 'campaigns', 'videos', 'branding', 'favicon', 'landing']
+        && isSafeSegment(fileName)
+        && (
+          (folder == 'videos' && isValidVideoUpload(50 * 1024 * 1024))
+          || (folder in ['branding', 'favicon'] && isValidBrandingImageUpload(5 * 1024 * 1024))
+          || (!(folder in ['videos', 'branding', 'favicon']) && isValidImageUpload(5 * 1024 * 1024))
+        );
+      allow delete: if canManageCatalogMedia()
+        && folder in ['banners', 'hero', 'categories', 'campaigns', 'videos', 'branding', 'favicon', 'landing']
+        && isSafeSegment(fileName);
+    }
+
+    // 3b. Promotional hero & campaign videos (legacy /hero/videos & /homepage-ads/videos path compatibility)
+    match /hero/videos/{fileName} {
+      allow read: if isSafeSegment(fileName);
+      allow create, update: if canManageCatalogMedia()
+        && isSafeSegment(fileName)
+        && isValidVideoUpload(50 * 1024 * 1024);
+      allow delete: if canManageCatalogMedia() && isSafeSegment(fileName);
+    }
+
+    match /homepage-ads/videos/{campaignId}/{fileName} {
+      allow read: if isSafeSegment(campaignId) && isSafeSegment(fileName);
+      allow create, update: if canManageCatalogMedia()
+        && isSafeSegment(campaignId)
+        && isSafeSegment(fileName)
+        && isValidVideoUpload(50 * 1024 * 1024);
+      allow delete: if canManageCatalogMedia() && isSafeSegment(campaignId) && isSafeSegment(fileName);
+    }
+
+    // 4. Private Customer Payment Proof Screenshots (owner or authorized admin read; owner image upload <= 2 MB; NO public read)
+    match /payment-proofs/{uid}/{fileName} {
+      allow read: if isSignedIn()
+        && isSafeSegment(uid)
+        && isSafeSegment(fileName)
+        && (request.auth.uid == uid || isAuthorizedAdmin());
+      allow create: if isSignedIn()
+        && request.auth.uid == uid
+        && isSafeSegment(uid)
+        && isSafeSegment(fileName)
+        && isValidImageUpload(2 * 1024 * 1024);
+      allow update: if false;
+      allow delete: if isAuthorizedAdmin() && isSafeSegment(uid) && isSafeSegment(fileName);
+    }
+
+    // 5. Private Customer Files (avatars, return photos — strictly owner or admin read; NO public access)
+    match /customers/{uid}/{fileName} {
+      allow read: if isSignedIn()
+        && isSafeSegment(uid)
+        && isSafeSegment(fileName)
+        && (request.auth.uid == uid || isAuthorizedAdmin());
+      allow create, update: if isSignedIn()
+        && request.auth.uid == uid
+        && isSafeSegment(uid)
+        && isSafeSegment(fileName)
+        && isValidImageUpload(5 * 1024 * 1024);
+      allow delete: if isSignedIn()
+        && isSafeSegment(uid)
+        && isSafeSegment(fileName)
+        && (request.auth.uid == uid || isAuthorizedAdmin());
+    }
+  }
+}

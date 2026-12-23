@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      (function () {
+        function isExt(str) {
+          return typeof str === 'string' && (str.indexOf('chrome-extension://') !== -1 || str.indexOf('moz-extension://') !== -1);
+        }
+        window.addEventListener('error', function (e) {
+          var stack = e.error && e.error.stack ? String(e.error.stack) : '';
+          if (isExt(e.filename) || isExt(stack)) {
+            e.preventDefault();
+            e.stopImmediatePropagation();
+          }
+        }, true);
+        window.addEventListener('unhandledrejection', function (e) {
+          var stack = e.reason && e.reason.stack ? String(e.reason.stack) : String(e.reason || '');
+          if (isExt(stack)) {
+            e.preventDefault();
+            e.stopImmediatePropagation();
+          }
+        }, true);
+      })();
+    </script>
+    <title>ORLIVA — Your Trusted Destination for Beauty, Skincare &amp; Cosmetics</title>
+    <meta
+      name="description"
+      content="Discover your natural beauty with ORLIVA. Bangladesh's luxury destination for authentic skincare, haircare, and international cosmetics."
+    />
+    <meta property="og:title" content="ORLIVA — Luxury Beauty, Skincare & Cosmetics" />
+    <meta
+      property="og:description"
+      content="Your Trusted Destination for Beauty, Skincare & Cosmetics in Bangladesh. Shop verified skincare, haircare, and beauty essentials."
+    />
+    <meta property="og:site_name" content="ORLIVA — অরলিভা" />
+    <meta property="og:locale" content="en_BD" />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="ORLIVA — Luxury Beauty, Skincare & Cosmetics" />
+    <meta
+      name="twitter:description"
+      content="Bangladesh's luxury destination for authentic skincare, haircare, and international cosmetics."
+    />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "OnlineStore",
+            "name": "ORLIVA — অরলিভা",
+            "description": "Bangladesh's luxury destination for authentic skincare, haircare, and international cosmetics with nationwide Cash on Delivery, bKash, and Nagad.",
+            "areaServed": "BD",
+            "currenciesAccepted": "BDT",
+            "paymentAccepted": "Cash on Delivery, bKash, Nagad, SSLCommerz"
+          },
+          {
+            "@type": "WebSite",
+            "name": "ORLIVA — অরলিভা",
+            "inLanguage": ["en", "bn"]
+          }
+        ]
+      }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Hind+Siliguri:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="bg-[#FBF9FE] text-[#1B1E32] antialiased selection:bg-[#232745] selection:text-white">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

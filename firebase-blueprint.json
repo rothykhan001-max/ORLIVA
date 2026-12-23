@@ -1,0 +1,786 @@
+{
+  "entities": {
+    "Product": {
+      "title": "Product",
+      "description": "ORLIVA beauty, skincare, or haircare catalog product with inventory and SEO metadata.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "sku": { "type": "string", "minLength": 2, "maxLength": 64 },
+        "barcode": { "type": "string", "minLength": 4, "maxLength": 64 },
+        "name": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "nameBn": { "type": "string", "maxLength": 200 },
+        "nameI18n": { "type": "object" },
+        "title": { "type": "string", "maxLength": 250 },
+        "titleBn": { "type": "string", "maxLength": 250 },
+        "titleI18n": { "type": "object" },
+        "tags": { "type": "array", "items": { "type": "string" } },
+        "tagsBn": { "type": "array", "items": { "type": "string" } },
+        "tagsI18n": { "type": "object" },
+        "brand": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "category": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "productType": { "type": "string", "maxLength": 80 },
+        "regularPrice": { "type": "number" },
+        "sellingPrice": { "type": "number" },
+        "discountPrice": { "type": "number" },
+        "purchasePrice": { "type": "number" },
+        "currentStock": { "type": "number" },
+        "lastStockOrderId": { "type": "string", "description": "Opaque order ID used to bind atomic customer stock deductions." },
+        "minStockAlert": { "type": "number" },
+        "variants": { "type": "array", "items": { "type": "object" } },
+        "supplierName": { "type": "string", "maxLength": 120 },
+        "batchNumber": { "type": "string", "maxLength": 64 },
+        "manufacturingDate": { "type": "string", "maxLength": 32 },
+        "expiryDate": { "type": "string", "maxLength": 32 },
+        "imageUrl": { "type": "string", "maxLength": 1000000 },
+        "mainImageUrl": { "type": "string", "maxLength": 1000000 },
+        "gallery": { "type": "array", "items": { "type": "string" } },
+        "galleryImageUrls": { "type": "array", "items": { "type": "string" } },
+        "imageStoragePath": { "type": "string", "maxLength": 1000 },
+        "imageUpdatedAt": { "type": "string", "maxLength": 100 },
+        "shortDescription": { "type": "string", "maxLength": 600 },
+        "shortDescriptionBn": { "type": "string", "maxLength": 600 },
+        "shortDescriptionI18n": { "type": "object" },
+        "description": { "type": "string", "maxLength": 5000 },
+        "descriptionBn": { "type": "string", "maxLength": 5000 },
+        "descriptionI18n": { "type": "object" },
+        "aboutProduct": { "type": "string", "maxLength": 3000 },
+        "aboutProductBn": { "type": "string", "maxLength": 3000 },
+        "aboutProductI18n": { "type": "object" },
+        "ingredients": { "type": "string", "maxLength": 3000 },
+        "ingredientsBn": { "type": "string", "maxLength": 3000 },
+        "ingredientsI18n": { "type": "object" },
+        "ingredientBenefits": { "type": "string", "maxLength": 3000 },
+        "ingredientBenefitsBn": { "type": "string", "maxLength": 3000 },
+        "ingredientBenefitsI18n": { "type": "object" },
+        "benefits": { "type": "string", "maxLength": 3000 },
+        "benefitsBn": { "type": "string", "maxLength": 3000 },
+        "benefitsI18n": { "type": "object" },
+        "benefitsList": { "type": "object" },
+        "features": { "type": "string", "maxLength": 3000 },
+        "featuresBn": { "type": "string", "maxLength": 3000 },
+        "featuresI18n": { "type": "object" },
+        "featuresList": { "type": "object" },
+        "howToUse": { "type": "string", "maxLength": 3000 },
+        "howToUseBn": { "type": "string", "maxLength": 3000 },
+        "importantNotes": { "type": "string", "maxLength": 2000 },
+        "importantNotesBn": { "type": "string", "maxLength": 2000 },
+        "importantNotesI18n": { "type": "object" },
+        "whyChooseThis": { "type": "string", "maxLength": 2500 },
+        "whyChooseThisBn": { "type": "string", "maxLength": 2500 },
+        "whyChooseThisI18n": { "type": "object" },
+        "usageInstructions": { "type": "object" },
+        "suitability": { "type": "object" },
+        "researchMeta": { "type": "object" },
+        "size": { "type": "string", "maxLength": 64 },
+        "countryOfOrigin": { "type": "string", "maxLength": 120 },
+        "rating": { "type": "number" },
+        "reviewCount": { "type": "number" },
+        "featured": { "type": "boolean" },
+        "bestSeller": { "type": "boolean" },
+        "newArrival": { "type": "boolean" },
+        "trending": { "type": "boolean" },
+        "seoTitle": { "type": "string", "maxLength": 200 },
+        "seoDescription": { "type": "string", "maxLength": 500 },
+        "seoSummary": { "type": "object" },
+        "slug": { "type": "string", "maxLength": 200 },
+        "translationStatus": { "type": "string", "enum": ["not_translated", "translation_generated", "needs_review", "approved"] },
+        "translationUpdatedAt": { "type": "string", "maxLength": 64 },
+        "englishContentUpdatedAt": { "type": "string", "maxLength": 64 },
+        "updatedBy": { "type": "string", "maxLength": 200 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "sku", "name", "brand", "category", "regularPrice", "sellingPrice", "currentStock", "minStockAlert", "createdAt", "updatedAt"]
+    },
+    "ProductCosting": {
+      "title": "ProductCosting",
+      "description": "Confidential wholesale purchasePrice and supplierName isolated from public catalog documents.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "purchasePrice": { "type": "number" },
+        "supplierName": { "type": "string", "maxLength": 160 },
+        "updatedBy": { "type": "string", "maxLength": 200 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "purchasePrice", "updatedAt"]
+    },
+    "StockMovement": {
+      "title": "StockMovement",
+      "description": "Immutable stock ledger entry linking stock changes to purchases, orders, returns, or authorized adjustments.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "productId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "productName": { "type": "string", "maxLength": 160 },
+        "sku": { "type": "string", "maxLength": 64 },
+        "type": { "type": "string", "enum": ["stock_in", "order_deduction", "cancel_restore", "return_restore", "adjustment"] },
+        "quantityDelta": { "type": "number" },
+        "previousStock": { "type": "number" },
+        "newStock": { "type": "number" },
+        "unitPurchasePrice": { "type": "number" },
+        "batchNumber": { "type": "string", "maxLength": 64 },
+        "supplierName": { "type": "string", "maxLength": 120 },
+        "orderId": { "type": "string", "maxLength": 128 },
+        "reason": { "type": "string", "maxLength": 300 },
+        "performedBy": { "type": "string", "maxLength": 120 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "productId", "productName", "sku", "type", "quantityDelta", "previousStock", "newStock", "reason", "performedBy", "createdAt"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Customer order with Bangladesh delivery metadata, payment method, status history, and courier tracking.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "orderNumber": { "type": "string", "maxLength": 64 },
+        "userId": { "type": "string", "maxLength": 128 },
+        "customerId": { "type": "string", "maxLength": 128 },
+        "customerName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "phone": { "type": "string", "minLength": 10, "maxLength": 20 },
+        "altPhone": { "type": "string", "maxLength": 20 },
+        "district": { "type": "string", "minLength": 2, "maxLength": 64 },
+        "upazila": { "type": "string", "minLength": 2, "maxLength": 64 },
+        "address": { "type": "string", "minLength": 4, "maxLength": 320 },
+        "deliveryMethod": { "type": "string", "enum": ["inside_dhaka", "outside_dhaka", "express_dhaka"] },
+        "paymentMethod": { "type": "string", "enum": ["cod", "bkash", "nagad", "card", "internet_banking", "mfs_other", "online_gateway"] },
+        "paymentStatus": { "type": "string", "enum": ["pending", "pending_verification", "initiated", "processing", "paid", "partially_paid", "failed", "rejected", "cancelled", "expired", "refunded", "unpaid", "partial"] },
+        "paymentPurpose": { "type": "string", "enum": ["ADVANCE_DELIVERY_CHARGE", "FULL_ORDER_PAYMENT"] },
+        "advancePaymentRequired": { "type": "boolean" },
+        "requiredAdvanceAmount": { "type": "number" },
+        "advancePaymentStatus": { "type": "string", "enum": ["unpaid", "pending_verification", "paid", "rejected"] },
+        "advancePaidAmount": { "type": "number" },
+        "remainingCODAmount": { "type": "number" },
+        "status": { "type": "string", "enum": ["new", "awaiting_payment", "awaiting_payment_verification", "payment_failed", "confirmed", "processing", "ready_to_ship", "shipped", "delivered", "cancelled", "returned"] },
+        "subtotal": { "type": "number" },
+        "discount": { "type": "number" },
+        "deliveryCharge": { "type": "number" },
+        "totalAmount": { "type": "number" },
+        "cogsTotal": { "type": "number" },
+        "couponCode": { "type": "string", "maxLength": 40 },
+        "paymentId": { "type": "string", "maxLength": 128 },
+        "paymentSubmissionId": { "type": "string", "maxLength": 128 },
+        "merchantInvoice": { "type": "string", "maxLength": 80 },
+        "gatewayName": { "type": "string", "enum": ["bkash", "nagad", "sslcommerz", "cod"] },
+        "verifiedTransactionId": { "type": "string", "maxLength": 120 },
+        "paidAt": { "type": "string", "maxLength": 40 },
+        "courierName": { "type": "string", "maxLength": 40 },
+        "courierTrackingId": { "type": "string", "maxLength": 80 },
+        "courierStatus": { "type": "string", "maxLength": 60 },
+        "courierMode": { "type": "string", "enum": ["live", "simulation"] },
+        "stockDeducted": { "type": "boolean" },
+        "stockReserved": { "type": "boolean" },
+        "stockFinalized": { "type": "boolean" },
+        "orderNotes": { "type": "string", "maxLength": 600 },
+        "items": { "type": "array" },
+        "activityLog": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "orderNumber", "userId", "customerName", "phone", "district", "upazila", "address", "deliveryMethod", "paymentMethod", "paymentStatus", "status", "subtotal", "discount", "deliveryCharge", "totalAmount", "items", "createdAt", "updatedAt"]
+    },
+    "Customer": {
+      "title": "Customer",
+      "description": "CRM customer profile keyed by normalized Bangladesh mobile number with admin risk review notes.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "maxLength": 128 },
+        "fullName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "phone": { "type": "string", "minLength": 10, "maxLength": 20 },
+        "altPhone": { "type": "string", "maxLength": 20 },
+        "email": { "type": "string", "maxLength": 160 },
+        "address": { "type": "string", "maxLength": 320 },
+        "district": { "type": "string", "maxLength": 64 },
+        "totalOrders": { "type": "number" },
+        "deliveredOrders": { "type": "number" },
+        "cancelledOrders": { "type": "number" },
+        "returnedOrders": { "type": "number" },
+        "totalSpending": { "type": "number" },
+        "customerType": { "type": "string", "enum": ["new", "regular", "vip", "repeat", "high_risk", "blocked"] },
+        "manualRiskNote": { "type": "string", "maxLength": 500 },
+        "blocked": { "type": "boolean" },
+        "blockedReason": { "type": "string", "maxLength": 300 },
+        "blockedAt": { "type": "string", "maxLength": 40 },
+        "firstPurchaseDate": { "type": "string", "maxLength": 40 },
+        "lastPurchaseDate": { "type": "string", "maxLength": 40 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "fullName", "phone", "totalOrders", "totalSpending", "customerType", "createdAt", "updatedAt"]
+    },
+    "VerificationCode": {
+      "title": "VerificationCode",
+      "description": "Unique ORLIVA product sales-registration authenticity serial and QR record.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "code": { "type": "string", "minLength": 6, "maxLength": 64 },
+        "productId": { "type": "string", "maxLength": 128 },
+        "productName": { "type": "string", "maxLength": 160 },
+        "productImage": { "type": "string", "maxLength": 500 },
+        "sku": { "type": "string", "maxLength": 64 },
+        "batchNumber": { "type": "string", "maxLength": 64 },
+        "scanCount": { "type": "number" },
+        "flaggedSuspicious": { "type": "boolean" },
+        "firstScannedAt": { "type": "string", "maxLength": 40 },
+        "lastScannedAt": { "type": "string", "maxLength": 40 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "code", "productId", "productName", "sku", "batchNumber", "scanCount", "flaggedSuspicious", "createdAt"]
+    },
+    "Supplier": {
+      "title": "Supplier",
+      "description": "Cosmetics supplier profile with total purchase volume and outstanding balance.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "companyName": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "phone": { "type": "string", "minLength": 8, "maxLength": 24 },
+        "address": { "type": "string", "maxLength": 320 },
+        "productsSupplied": { "type": "string", "maxLength": 400 },
+        "totalPurchaseAmount": { "type": "number" },
+        "outstandingPayment": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "name", "companyName", "phone", "totalPurchaseAmount", "outstandingPayment", "createdAt", "updatedAt"]
+    },
+    "Purchase": {
+      "title": "Purchase",
+      "description": "Supplier purchase order and settlement record.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "poNumber": { "type": "string", "maxLength": 64 },
+        "supplierId": { "type": "string", "maxLength": 128 },
+        "supplierName": { "type": "string", "maxLength": 120 },
+        "productId": { "type": "string", "maxLength": 128 },
+        "productName": { "type": "string", "maxLength": 160 },
+        "quantity": { "type": "number" },
+        "unitCost": { "type": "number" },
+        "totalCost": { "type": "number" },
+        "paidAmount": { "type": "number" },
+        "dueAmount": { "type": "number" },
+        "batchNumber": { "type": "string", "maxLength": 64 },
+        "status": { "type": "string", "enum": ["pending", "partial", "paid"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "supplierId", "supplierName", "productId", "productName", "quantity", "unitCost", "totalCost", "paidAmount", "status", "createdAt"]
+    },
+    "Payment": {
+      "title": "Payment",
+      "description": "Order payment, COD settlement, and refund ledger entry.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "orderId": { "type": "string", "maxLength": 128 },
+        "orderNumber": { "type": "string", "maxLength": 64 },
+        "customerName": { "type": "string", "maxLength": 120 },
+        "method": { "type": "string", "enum": ["cod", "bkash", "nagad", "card", "internet_banking", "mfs_other", "online_gateway"] },
+        "amount": { "type": "number" },
+        "status": { "type": "string", "enum": ["pending", "pending_verification", "initiated", "processing", "unpaid", "paid", "partially_paid", "failed", "rejected", "cancelled", "expired", "reconciled", "refunded"] },
+        "transactionId": { "type": "string", "maxLength": 120 },
+        "courierSettlementRef": { "type": "string", "maxLength": 120 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "orderId", "orderNumber", "method", "amount", "status", "createdAt", "updatedAt"]
+    },
+    "PaymentTransaction": {
+      "title": "PaymentTransaction",
+      "description": "Server-verified payment gateway transaction record with audit logs, merchant invoice, and amount validation (never stores PINs, OTPs, or secrets).",
+      "type": "object",
+      "properties": {
+        "paymentId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "orderId": { "type": "string", "maxLength": 128 },
+        "orderNumber": { "type": "string", "maxLength": 64 },
+        "userId": { "type": "string", "maxLength": 128 },
+        "customerId": { "type": "string", "maxLength": 128 },
+        "customerName": { "type": "string", "maxLength": 120 },
+        "customerPhone": { "type": "string", "maxLength": 24 },
+        "gatewayName": { "type": "string", "enum": ["bkash", "nagad", "sslcommerz", "cod"] },
+        "paymentMethod": { "type": "string", "enum": ["cod", "bkash", "nagad", "card", "internet_banking", "mfs_other", "online_gateway"] },
+        "merchantInvoice": { "type": "string", "maxLength": 80 },
+        "gatewayReference": { "type": "string", "maxLength": 160 },
+        "transactionId": { "type": "string", "maxLength": 120 },
+        "requestedAmount": { "type": "number" },
+        "verifiedAmount": { "type": "number" },
+        "currency": { "type": "string", "enum": ["BDT"] },
+        "paymentStatus": { "type": "string", "enum": ["pending", "initiated", "processing", "paid", "failed", "cancelled", "expired", "refunded", "unpaid", "partial"] },
+        "orderStatus": { "type": "string", "enum": ["new", "awaiting_payment", "payment_failed", "confirmed", "processing", "ready_to_ship", "shipped", "delivered", "cancelled", "returned"] },
+        "gatewayMode": { "type": "string", "enum": ["sandbox", "production", "cod"] },
+        "gatewayResponse": { "type": "object" },
+        "verificationLogs": { "type": "array" },
+        "failureReason": { "type": "string", "maxLength": 400 },
+        "investigationReason": { "type": "string", "maxLength": 400 },
+        "flaggedForInvestigation": { "type": "boolean" },
+        "reconciledManually": { "type": "boolean" },
+        "reconciliationReason": { "type": "string", "maxLength": 400 },
+        "settlementRef": { "type": "string", "maxLength": 120 },
+        "manualReconciliationNote": { "type": "string", "maxLength": 400 },
+        "reconciledBy": { "type": "string", "maxLength": 120 },
+        "initiatedAt": { "type": "string", "maxLength": 40 },
+        "completedAt": { "type": "string", "maxLength": 40 },
+        "verifiedAt": { "type": "string", "maxLength": 40 },
+        "expiresAt": { "type": "string", "maxLength": 40 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["paymentId", "orderId", "orderNumber", "customerName", "gatewayName", "paymentMethod", "merchantInvoice", "requestedAmount", "currency", "paymentStatus", "orderStatus", "initiatedAt", "updatedAt"]
+    },
+    "PaymentGatewaySetting": {
+      "title": "PaymentGatewaySetting",
+      "description": "Non-secret operational toggle and mode configuration for each Bangladesh payment gateway (secrets stay strictly in server environment variables).",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "enum": ["bkash", "nagad", "sslcommerz", "cod"] },
+        "enabled": { "type": "boolean" },
+        "mode": { "type": "string", "enum": ["sandbox", "production"] },
+        "merchantLabel": { "type": "string", "maxLength": 80 },
+        "updatedBy": { "type": "string", "maxLength": 160 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "enabled", "mode", "updatedAt"]
+    },
+    "ManualPaymentSetting": {
+      "title": "ManualPaymentSetting",
+      "description": "Editable bKash/Nagad manual mobile payment account number, account type, and customer instructions managed exclusively by Super Admin.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "enum": ["bkash", "nagad", "cod"] },
+        "enabled": { "type": "boolean" },
+        "receivingNumber": { "type": "string", "maxLength": 24 },
+        "accountType": { "type": "string", "enum": ["personal", "personal_retail", "merchant", "cod"] },
+        "instruction": { "type": "string", "maxLength": 800 },
+        "updatedBy": { "type": "string", "maxLength": 160 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "enabled", "updatedAt"]
+    },
+    "PaymentSubmission": {
+      "title": "PaymentSubmission",
+      "description": "Customer-submitted manual bKash/Nagad payment claim awaiting Super Admin verification against actual account history.",
+      "type": "object",
+      "properties": {
+        "paymentSubmissionId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "orderId": { "type": "string", "maxLength": 128 },
+        "orderNumber": { "type": "string", "maxLength": 64 },
+        "customerId": { "type": "string", "maxLength": 128 },
+        "userId": { "type": "string", "maxLength": 128 },
+        "customerName": { "type": "string", "maxLength": 120 },
+        "customerPhone": { "type": "string", "maxLength": 24 },
+        "paymentMethod": { "type": "string", "enum": ["bkash", "nagad"] },
+        "paymentPurpose": { "type": "string", "enum": ["ADVANCE_DELIVERY_CHARGE", "FULL_ORDER_PAYMENT"] },
+        "deliveryMethod": { "type": "string", "enum": ["inside_dhaka", "outside_dhaka", "express_dhaka"] },
+        "senderNumber": { "type": "string", "minLength": 10, "maxLength": 20 },
+        "receivingNumber": { "type": "string", "minLength": 10, "maxLength": 20 },
+        "transactionId": { "type": "string", "minLength": 6, "maxLength": 64 },
+        "normalizedTransactionId": { "type": "string", "minLength": 6, "maxLength": 64 },
+        "submittedAmount": { "type": "number" },
+        "requiredAmount": { "type": "number" },
+        "requiredAdvanceAmount": { "type": "number" },
+        "remainingCODAmount": { "type": "number" },
+        "orderAmount": { "type": "number" },
+        "currency": { "type": "string", "enum": ["BDT"] },
+        "screenshotUrl": { "type": "string", "maxLength": 500 },
+        "paymentStatus": { "type": "string", "enum": ["pending_verification", "paid", "rejected"] },
+        "orderStatus": { "type": "string", "enum": ["awaiting_payment_verification", "confirmed", "payment_failed", "cancelled"] },
+        "submittedAt": { "type": "string", "maxLength": 40 },
+        "verifiedBy": { "type": "string", "maxLength": 128 },
+        "verifiedByEmail": { "type": "string", "maxLength": 160 },
+        "verifiedAt": { "type": "string", "maxLength": 40 },
+        "rejectedBy": { "type": "string", "maxLength": 128 },
+        "rejectedAt": { "type": "string", "maxLength": 40 },
+        "rejectionReason": { "type": "string", "maxLength": 400 },
+        "inventoryFinalized": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["paymentSubmissionId", "orderId", "orderNumber", "customerId", "paymentMethod", "senderNumber", "receivingNumber", "transactionId", "normalizedTransactionId", "submittedAmount", "orderAmount", "currency", "paymentStatus", "orderStatus", "submittedAt", "updatedAt"]
+    },
+    "PaymentVerification": {
+      "title": "PaymentVerification",
+      "description": "Immutable admin audit record of every manual payment verification or rejection decision.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "paymentSubmissionId": { "type": "string", "maxLength": 128 },
+        "orderId": { "type": "string", "maxLength": 128 },
+        "orderNumber": { "type": "string", "maxLength": 64 },
+        "paymentMethod": { "type": "string", "enum": ["bkash", "nagad"] },
+        "paymentPurpose": { "type": "string", "enum": ["ADVANCE_DELIVERY_CHARGE", "FULL_ORDER_PAYMENT"] },
+        "transactionId": { "type": "string", "maxLength": 64 },
+        "normalizedTransactionId": { "type": "string", "maxLength": 64 },
+        "senderNumber": { "type": "string", "maxLength": 20 },
+        "receivingNumber": { "type": "string", "maxLength": 20 },
+        "submittedAmount": { "type": "number" },
+        "requiredAmount": { "type": "number" },
+        "remainingCODAmount": { "type": "number" },
+        "orderAmount": { "type": "number" },
+        "decision": { "type": "string", "enum": ["verified", "rejected"] },
+        "verifiedBy": { "type": "string", "maxLength": 128 },
+        "verifiedByEmail": { "type": "string", "maxLength": 160 },
+        "adminConfirmedActualReceipt": { "type": "boolean" },
+        "note": { "type": "string", "maxLength": 400 },
+        "rejectionReason": { "type": "string", "maxLength": 400 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "paymentSubmissionId", "orderId", "orderNumber", "paymentMethod", "transactionId", "normalizedTransactionId", "senderNumber", "receivingNumber", "submittedAmount", "orderAmount", "decision", "verifiedBy", "adminConfirmedActualReceipt", "createdAt"]
+    },
+    "Expense": {
+      "title": "Expense",
+      "description": "Operating expense record for P&L accounting.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "category": { "type": "string", "enum": ["product_purchase", "advertising", "courier", "packaging", "refunds", "operations", "other"] },
+        "title": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "amount": { "type": "number" },
+        "finalized": { "type": "boolean" },
+        "date": { "type": "string", "maxLength": 32 },
+        "notes": { "type": "string", "maxLength": 400 },
+        "createdBy": { "type": "string", "maxLength": 120 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "category", "title", "amount", "finalized", "date", "createdBy", "createdAt"]
+    },
+    "Coupon": {
+      "title": "Coupon",
+      "description": "Promotional discount coupon or free delivery campaign.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "code": { "type": "string", "minLength": 3, "maxLength": 40 },
+        "type": { "type": "string", "enum": ["percentage", "fixed", "free_delivery"] },
+        "value": { "type": "number" },
+        "minOrderAmount": { "type": "number" },
+        "active": { "type": "boolean" },
+        "usageCount": { "type": "number" },
+        "lastUsedOrderId": { "type": "string", "description": "Opaque order ID used to bind atomic customer coupon usage increments." },
+        "expiresAt": { "type": "string", "maxLength": 32 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "code", "type", "value", "minOrderAmount", "active", "usageCount", "createdAt"]
+    },
+    "Review": {
+      "title": "Review",
+      "description": "Customer product review.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "productId": { "type": "string", "maxLength": 128 },
+        "userId": { "type": "string", "maxLength": 128 },
+        "authorName": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "rating": { "type": "number" },
+        "comment": { "type": "string", "minLength": 3, "maxLength": 800 },
+        "approved": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "productId", "userId", "authorName", "rating", "comment", "approved", "createdAt"]
+    },
+    "ReturnRequest": {
+      "title": "ReturnRequest",
+      "description": "Customer return or exchange request linked to an order.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "orderId": { "type": "string", "maxLength": 128 },
+        "orderNumber": { "type": "string", "maxLength": 64 },
+        "userId": { "type": "string", "maxLength": 128 },
+        "type": { "type": "string", "enum": ["return", "exchange"] },
+        "reason": { "type": "string", "minLength": 4, "maxLength": 500 },
+        "status": { "type": "string", "enum": ["pending", "approved", "rejected", "completed"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "orderId", "orderNumber", "userId", "type", "reason", "status", "createdAt"]
+    },
+    "StoreSetting": {
+      "title": "StoreSetting",
+      "description": "Public storefront banner, flash sale, and SEO settings (never stores private API secrets).",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "heroTitle": { "type": "string", "maxLength": 160 },
+        "heroSubtitle": { "type": "string", "maxLength": 320 },
+        "announcement": { "type": "string", "maxLength": 200 },
+        "flashSaleActive": { "type": "boolean" },
+        "flashSaleLabel": { "type": "string", "maxLength": 120 },
+        "seoTitle": { "type": "string", "maxLength": 160 },
+        "seoDescription": { "type": "string", "maxLength": 320 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "heroTitle", "updatedAt"]
+    },
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "RBAC admin staff member profile.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "maxLength": 160 },
+        "displayName": { "type": "string", "maxLength": 120 },
+        "role": { "type": "string", "enum": ["super_admin", "order_manager", "inventory_manager", "accountant", "customer_support"] },
+        "active": { "type": "boolean" },
+        "twoFactorEnabled": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "email", "displayName", "role", "active", "createdAt"]
+    },
+    "AuditLog": {
+      "title": "AuditLog",
+      "description": "Immutable admin security and operations audit log.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "actorUid": { "type": "string", "maxLength": 128 },
+        "actorEmail": { "type": "string", "maxLength": 160 },
+        "actorRole": { "type": "string", "maxLength": 40 },
+        "action": { "type": "string", "maxLength": 120 },
+        "targetCollection": { "type": "string", "maxLength": 64 },
+        "targetId": { "type": "string", "maxLength": 128 },
+        "details": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "actorUid", "actorEmail", "actorRole", "action", "targetCollection", "targetId", "createdAt"]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private customer account profile storing saved addresses and wishlist product IDs.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "maxLength": 120 },
+        "email": { "type": "string", "maxLength": 160 },
+        "phone": { "type": "string", "maxLength": 20 },
+        "addresses": { "type": "array" },
+        "wishlist": { "type": "array" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "displayName", "updatedAt"]
+    },
+    "Category": {
+      "title": "Category",
+      "description": "Storefront product category with subcategories and homepage visibility settings.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "slug": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "imageUrl": { "type": "string", "maxLength": 1000000 },
+        "description": { "type": "string", "maxLength": 500 },
+        "subcategories": { "type": "array", "items": { "type": "string" } },
+        "active": { "type": "boolean" },
+        "showOnHomepage": { "type": "boolean" },
+        "displayOrder": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "name", "slug", "active", "showOnHomepage", "displayOrder", "createdAt", "updatedAt"]
+    },
+    "LandingPage": {
+      "title": "LandingPage",
+      "description": "Dedicated standalone Landing Page Builder configuration with draft and published states.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "status": { "type": "string", "enum": ["draft", "published"] },
+        "draft": { "type": "object" },
+        "published": { "type": "object" },
+        "updatedAt": { "type": "string", "format": "date-time" },
+        "publishedAt": { "type": "string", "format": "date-time" },
+        "updatedBy": { "type": "string", "maxLength": 160 }
+      },
+      "required": ["id", "status", "draft", "updatedAt"]
+    },
+    "NewsletterSubscriber": {
+      "title": "NewsletterSubscriber",
+      "description": "Customer newsletter email subscriber.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "maxLength": 160 },
+        "name": { "type": "string", "maxLength": 120 },
+        "source": { "type": "string", "maxLength": 64 },
+        "subscribedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "email", "source", "subscribedAt"]
+    },
+    "LoginHistory": {
+      "title": "LoginHistory",
+      "description": "Immutable admin sign-in and access check history.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "uid": { "type": "string", "maxLength": 128 },
+        "email": { "type": "string", "maxLength": 160 },
+        "displayName": { "type": "string", "maxLength": 120 },
+        "role": { "type": "string", "maxLength": 40 },
+        "status": { "type": "string", "enum": ["success", "denied", "2fa_failed", "revoked"] },
+        "provider": { "type": "string", "maxLength": 64 },
+        "twoFactorUsed": { "type": "boolean" },
+        "ipAddress": { "type": "string", "maxLength": 80 },
+        "eventType": { "type": "string", "maxLength": 64 },
+        "userAgent": { "type": "string", "maxLength": 300 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "uid", "email", "role", "status", "createdAt"]
+    },
+    "NotificationSetting": {
+      "title": "NotificationSetting",
+      "description": "Non-secret notification event preferences and dashboard sound settings.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "soundEnabled": { "type": "boolean" },
+        "soundVolume": { "type": "number" },
+        "events": { "type": "object" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "soundEnabled", "events", "updatedAt"]
+    },
+    "HomepagePromotionalSlot": {
+      "title": "HomepagePromotionalSlot",
+      "description": "Independent below-hero promotional campaign slot stored under website_settings/promo_campaign_01..03 with draft & publishedSnapshot states, slides, scheduling, and destination links.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "enum": ["campaign_01", "campaign_02", "campaign_03"] },
+        "slotId": { "type": "string", "enum": ["campaign_01", "campaign_02", "campaign_03"] },
+        "campaignName": { "type": "string", "maxLength": 160 },
+        "active": { "type": "boolean" },
+        "status": { "type": "string", "enum": ["published", "draft", "disabled"] },
+        "displayMode": { "type": "string", "enum": ["single", "slideshow"] },
+        "slides": { "type": "array", "items": { "type": "object" } },
+        "slideshowSettings": { "type": "object" },
+        "imageFit": { "type": "string", "enum": ["cover", "contain", "fill"] },
+        "adSettings": { "type": "object" },
+        "schedule": { "type": "object" },
+        "publishedSnapshot": { "type": "object" },
+        "publishedAt": { "type": "string", "maxLength": 64 },
+        "updatedAt": { "type": "string", "format": "date-time" },
+        "updatedBy": { "type": "string", "maxLength": 160 }
+      },
+      "required": ["id", "slotId", "active", "status", "displayMode", "slides", "imageFit"]
+    }
+  },
+  "firestore": {
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Publicly readable cosmetics & skincare catalog; writable only by inventory managers and super admins."
+    },
+    "/product_costing/{productId}": {
+      "schema": { "$ref": "#/entities/ProductCosting" },
+      "description": "Staff-only wholesale costing (purchasePrice, supplierName) isolated from public catalog reads."
+    },
+    "/stockMovements/{movementId}": {
+      "schema": { "$ref": "#/entities/StockMovement" },
+      "description": "Immutable inventory ledger entries recording stock-in, order deductions, and restorations."
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Customer orders isolated by owner userId or authorized staff."
+    },
+    "/customers/{customerId}": {
+      "schema": { "$ref": "#/entities/Customer" },
+      "description": "Customer CRM profiles containing PII; strictly restricted to owner or authorized staff."
+    },
+    "/verificationCodes/{codeId}": {
+      "schema": { "$ref": "#/entities/VerificationCode" },
+      "description": "Individual product serial/QR authenticity codes; exact-ID lookup public, list/write restricted to staff."
+    },
+    "/suppliers/{supplierId}": {
+      "schema": { "$ref": "#/entities/Supplier" },
+      "description": "Supplier records restricted to inventory managers, accountants, and super admins."
+    },
+    "/purchases/{purchaseId}": {
+      "schema": { "$ref": "#/entities/Purchase" },
+      "description": "Supplier purchase orders restricted to inventory managers, accountants, and super admins."
+    },
+    "/payments/{paymentId}": {
+      "schema": { "$ref": "#/entities/Payment" },
+      "description": "Payment and COD reconciliation ledger restricted to accountants, order managers, and super admins."
+    },
+    "/payment_transactions/{paymentId}": {
+      "schema": { "$ref": "#/entities/PaymentTransaction" },
+      "description": "Server-verified payment gateway transaction ledger with immutable audit logs; isolated by owner userId or authorized finance/order staff."
+    },
+    "/payment_gateway_settings/{gatewayId}": {
+      "schema": { "$ref": "#/entities/PaymentGatewaySetting" },
+      "description": "Non-secret payment gateway enabled/mode flags readable by storefront checkout and writable strictly by super admins."
+    },
+    "/payment_settings/{methodId}": {
+      "schema": { "$ref": "#/entities/ManualPaymentSetting" },
+      "description": "Manual mobile payment settings (bKash/Nagad receiving account numbers, account types, instructions) readable by checkout and writable strictly by Super Admin."
+    },
+    "/payment_submissions/{paymentSubmissionId}": {
+      "schema": { "$ref": "#/entities/PaymentSubmission" },
+      "description": "Customer manual payment proof submissions; customers may only create pending_verification records and can never update or self-verify."
+    },
+    "/payment_verifications/{verificationId}": {
+      "schema": { "$ref": "#/entities/PaymentVerification" },
+      "description": "Immutable admin manual payment verification and rejection audit records; writable only by authorized admins."
+    },
+    "/expenses/{expenseId}": {
+      "schema": { "$ref": "#/entities/Expense" },
+      "description": "Business operating expenses restricted to accountants and super admins."
+    },
+    "/coupons/{couponId}": {
+      "schema": { "$ref": "#/entities/Coupon" },
+      "description": "Active promotional coupons publicly readable; manageable by super admins."
+    },
+    "/reviews/{reviewId}": {
+      "schema": { "$ref": "#/entities/Review" },
+      "description": "Product customer reviews publicly readable; creatable by verified signed-in users."
+    },
+    "/returnRequests/{requestId}": {
+      "schema": { "$ref": "#/entities/ReturnRequest" },
+      "description": "Return and exchange requests isolated by owner userId or support/order staff."
+    },
+    "/storeSettings/{settingId}": {
+      "schema": { "$ref": "#/entities/StoreSetting" },
+      "description": "Public storefront marketing/SEO settings; writable only by super admins."
+    },
+    "/website_settings/{settingId}": {
+      "schema": { "type": "object" },
+      "description": "Public storefront footer, hero media, advertising configuration, externalized storefront asset pointers, and independent homepage promotional campaign slots (promo_campaign_01, promo_campaign_02, promo_campaign_03); writable strictly by super admins."
+    },
+    "/homepage_campaigns/{campaignId}": {
+      "schema": { "type": "object" },
+      "description": "Public storefront hero advertising campaigns; writable strictly by super admins."
+    },
+    "/admins/{uid}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "RBAC admin roles managed exclusively by Super Admin."
+    },
+    "/auditLogs/{logId}": {
+      "schema": { "$ref": "#/entities/AuditLog" },
+      "description": "Immutable admin audit trail; append-only by authenticated staff, readable by Super Admin."
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user account profile (PII, addresses, wishlist) accessible strictly by owner or staff."
+    },
+    "/categories/{categoryId}": {
+      "schema": { "$ref": "#/entities/Category" },
+      "description": "Publicly readable product categories & subcategories; writable by inventory managers or super admins."
+    },
+    "/landing_pages/{pageId}": {
+      "schema": { "$ref": "#/entities/LandingPage" },
+      "description": "Standalone Landing Page builder configuration; published view readable publicly, edits restricted to super admins."
+    },
+    "/newsletter_subscribers/{subscriberId}": {
+      "schema": { "$ref": "#/entities/NewsletterSubscriber" },
+      "description": "Newsletter subscriber emails; creatable by visitors, readable/manageable only by staff."
+    },
+    "/login_history/{entryId}": {
+      "schema": { "$ref": "#/entities/LoginHistory" },
+      "description": "Immutable admin login history logs."
+    },
+    "/notification_settings/{settingId}": {
+      "schema": { "$ref": "#/entities/NotificationSetting" },
+      "description": "Admin dashboard notification event toggles & sound settings."
+    }
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "name": "ORLIVA — Luxury Beauty, Skincare & E-Commerce Platform",
+  "description": "Your Trusted Destination for Beauty, Skincare & Cosmetics in Bangladesh. Complete bilingual e-commerce storefront, product authenticity verification, inventory, orders, courier, accounting, and RBAC admin management platform.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
