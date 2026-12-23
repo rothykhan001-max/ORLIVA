@@ -1,0 +1,107 @@
+@import "tailwindcss";
+
+@theme {
+  /* Legacy tokens retained for Admin Panel compatibility */
+  --color-orliva-green: #123B25;
+  --color-orliva-green-dark: #0B2618;
+  --color-orliva-gold: #C5A34A;
+  --color-orliva-gold-soft: #DFC784;
+  --color-orliva-ivory: #FAF7F0;
+  --color-orliva-beige: #F0EBDD;
+  --color-orliva-charcoal: #252525;
+
+  /* Lumina-inspired Storefront Luxury Skincare Palette */
+  --color-orliva-canvas: #FBF9FE;
+  --color-orliva-surface: #FFFFFF;
+  --color-orliva-lavender: #F3EFFB;
+  --color-orliva-lavender-mid: #E7E1F6;
+  --color-orliva-sky: #EAF2FD;
+  --color-orliva-ink: #1B1E32;
+  --color-orliva-slate: #4B506B;
+  --color-orliva-muted: #737894;
+  --color-orliva-primary: #232745;
+  --color-orliva-violet: #6268BF;
+  --color-orliva-violet-soft: #D9D6F7;
+
+  --font-serif: "Cormorant Garamond", "Hind Siliguri", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", "Hind Siliguri", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: #FBF9FE;
+    color: #1B1E32;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection {
+    background-color: #232745;
+    color: #FFFFFF;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-serif);
+  }
+
+  button:not(:disabled),
+  a[href] {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid #6268BF;
+    outline-offset: 2px;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .pb-safe {
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+#orliva-print-root {
+  display: none;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #FFFFFF !important;
+    color: #000000 !important;
+  }
+  body.orliva-printing #root {
+    display: none !important;
+  }
+  body.orliva-printing #orliva-print-root {
+    display: block !important;
+  }
+}

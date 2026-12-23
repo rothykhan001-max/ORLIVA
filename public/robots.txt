@@ -1,0 +1,10 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /admin/
+Disallow: /orliva-jisan
+Disallow: /orliva-secure
+Disallow: /orliva-control
+Disallow: /api/
+
+Sitemap: /sitemap.xml
